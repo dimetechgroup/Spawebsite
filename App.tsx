@@ -10,7 +10,7 @@ import Testimonials from './components/Testimonials'
 import CTASection from './components/CTASection'
 import Footer from './components/Footer'
 import Seo from './components/Seo'
-import { useSiteSettings } from './cms/hooks'
+import { usePlans, useSiteSettings } from './cms/hooks'
 import {
   graph,
   organizationSchema,
@@ -120,9 +120,7 @@ const InnovationSection: React.FC = () => {
                   background: `linear-gradient(100deg, ${BRAND.greenLight} 10%, ${BRAND.amber} 85%)`,
                   WebkitBackgroundClip: 'text',
                   WebkitTextFillColor: 'transparent',
-                  backgroundClip: 'text',
-                  animation: 'shimmer 6s linear infinite',
-                  backgroundSize: '200% auto'
+                  backgroundClip: 'text'
                 }}
               >
                 Innovation
@@ -277,10 +275,6 @@ const InnovationSection: React.FC = () => {
           0%, 100% { transform: scale(1.02); }
           50% { transform: scale(1.06); }
         }
-        @keyframes shimmer {
-          0% { background-position: 0% 50%; }
-          100% { background-position: 200% 50%; }
-        }
         @keyframes sweep {
           0% { left: -10%; opacity: 0; }
           10% { opacity: 1; }
@@ -295,6 +289,7 @@ const InnovationSection: React.FC = () => {
 // ── Home page: all sections together ──
 const HomePage: React.FC = () => {
   const contactDetails = useSiteSettings().data?.contactDetails
+  const plans = usePlans().data ?? []
   return (
   <>
     <Seo
@@ -302,7 +297,7 @@ const HomePage: React.FC = () => {
       jsonLd={graph(
         organizationSchema(contactDetails),
         websiteSchema(),
-        softwareApplicationSchema()
+        softwareApplicationSchema(plans)
       )}
     />
     <Hero />

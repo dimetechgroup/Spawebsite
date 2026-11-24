@@ -157,8 +157,11 @@ const Footer: React.FC = () => {
           </div>
         </div>
 
+
         <div className='pt-10 border-t border-gray-800 flex flex-col sm:flex-row items-center justify-center gap-4 sm:gap-8 text-gray-500 text-xs sm:text-[11px] font-black uppercase tracking-widest text-center'>
-          <p>
+          {/* The prerendered year goes stale on 1 January until the next build;
+              this lets hydration correct it rather than treat it as an error. */}
+          <p suppressHydrationWarning>
             copyright © {new Date().getFullYear()} MySpa. All rights reserved.
           </p>
           <ul className='flex items-center gap-6'>
