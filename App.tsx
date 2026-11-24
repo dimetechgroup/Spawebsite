@@ -26,6 +26,8 @@ const InsightsPage = lazy(() => import('./components/InsightsPage'))
 const ArticlePage = lazy(() => import('./components/ArticlePage'))
 const FAQPage = lazy(() => import('./components/FAQPage'))
 const ContactPage = lazy(() => import('./components/ContactPage'))
+const PrivacyPage = lazy(() => import('./components/PrivacyPage'))
+const TermsPage = lazy(() => import('./components/TermsPage'))
 const NotFound = lazy(() => import('./components/NotFound'))
 
 const ScrollToTop: React.FC = () => {
@@ -351,6 +353,8 @@ const App: React.FC = () => {
             <Route path='/resources/:slug' element={<LegacyArticleRedirect />} />
             <Route path='/faq' element={<FAQPage />} />
             <Route path='/contact' element={<ContactPage />} />
+            <Route path='/privacy' element={<PrivacyPage />} />
+            <Route path='/terms' element={<TermsPage />} />
             {/* Prerendered to dist/404.html and served by .htaccess ErrorDocument. */}
             <Route path='/404' element={<NotFound />} />
             <Route path='*' element={<NotFound />} />

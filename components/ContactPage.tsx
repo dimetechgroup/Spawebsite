@@ -1,5 +1,5 @@
 import React, { useState } from 'react'
-import { useNavigate } from 'react-router-dom'
+import { Link, useNavigate } from 'react-router-dom'
 import {
   Mail,
   Phone,
@@ -360,6 +360,13 @@ const ContactPage: React.FC = () => {
                       />
                     )}
                   </button>
+                  <p className='text-xs text-gray-400 text-center leading-relaxed'>
+                    We use your details only to respond to your enquiry. See our{' '}
+                    <Link to='/privacy' className='text-[#207D40] underline underline-offset-2'>
+                      Privacy Policy
+                    </Link>
+                    .
+                  </p>
                 </form>
               )}
             </div>

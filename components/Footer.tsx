@@ -3,7 +3,7 @@ import { Phone, Mail, Send, CheckCircle, Loader2 } from 'lucide-react'
 import { Link } from 'react-router-dom'
 import { subscribeNewsletter } from '../api'
 import { useSiteSettings } from '@/cms/hooks'
-import { footerRoutes } from '@/seo/routes'
+import { footerRoutes, legalRoutes } from '@/seo/routes'
 
 const Footer: React.FC = () => {
   const contactDetails = useSiteSettings().data?.contactDetails
@@ -145,15 +145,31 @@ const Footer: React.FC = () => {
                 {subStatus === 'error' && (
                   <p className='text-red-400 text-[10px] font-bold'>Something went wrong. Try again.</p>
                 )}
+                <p className='text-gray-500 text-[11px] leading-relaxed pt-1'>
+                  Unsubscribe anytime. See our{' '}
+                  <Link to='/privacy' className='underline underline-offset-2 hover:text-white'>
+                    Privacy Policy
+                  </Link>
+                  .
+                </p>
               </form>
             )}
           </div>
         </div>
 
-        <div className='pt-10 border-t border-gray-800 text-center text-gray-500 text-xs sm:text-[11px] font-black uppercase tracking-widest'>
+        <div className='pt-10 border-t border-gray-800 flex flex-col sm:flex-row items-center justify-center gap-4 sm:gap-8 text-gray-500 text-xs sm:text-[11px] font-black uppercase tracking-widest text-center'>
           <p>
             copyright © {new Date().getFullYear()} MySpa. All rights reserved.
           </p>
+          <ul className='flex items-center gap-6'>
+            {legalRoutes().map(route => (
+              <li key={route.path}>
+                <Link to={route.path} className='hover:text-[#207D40] transition-colors'>
+                  {route.legalLabel}
+                </Link>
+              </li>
+            ))}
+          </ul>
         </div>
       </div>
     </footer>

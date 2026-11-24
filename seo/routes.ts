@@ -28,10 +28,12 @@ export interface RouteMeta {
   navLabel?: string
   /** Also listed in the Footer "Explore" column. */
   inFooter?: boolean
+  /** Listed in the Footer's legal links under this label. */
+  legalLabel?: string
 }
 
 /**
- * The eight non-article routes, in Navbar display order.
+ * The non-article routes, in Navbar display order.
  * Titles stay under ~60 chars and descriptions land in the 140–160 range so
  * Google is unlikely to truncate or rewrite them.
  */
@@ -120,6 +122,32 @@ export const staticRoutes: RouteMeta[] = [
     navLabel: 'About Us',
     inFooter: true
   },
+  // Legal pages. lastmod doubles as the "Last updated" date shown on the page,
+  // so bump it whenever the policy text changes.
+  {
+    path: '/privacy',
+    title: 'Privacy Policy | MySpa',
+    description:
+      'How MySpa and Dimetech Group collect, use and protect personal data on myspa.co.ke and in the MySpa software, and your rights under Kenyan law.',
+    ogImage: DEFAULT_OG_IMAGE,
+    ogType: 'website',
+    priority: 0.3,
+    changefreq: 'yearly',
+    lastmod: '2026-11-24',
+    legalLabel: 'Privacy Policy'
+  },
+  {
+    path: '/terms',
+    title: 'Terms of Service | MySpa',
+    description:
+      'The terms for using the MySpa website and spa management software: subscriptions, free trial, payment, your data, acceptable use and liability.',
+    ogImage: DEFAULT_OG_IMAGE,
+    ogType: 'website',
+    priority: 0.3,
+    changefreq: 'yearly',
+    lastmod: '2026-11-24',
+    legalLabel: 'Terms of Service'
+  },
   {
     path: '/404',
     title: 'Page Not Found | MySpa',
@@ -159,6 +187,10 @@ export const navRoutes = (): RouteMeta[] =>
 /** Footer "Explore" entries. */
 export const footerRoutes = (): RouteMeta[] =>
   staticRoutes.filter(route => route.inFooter)
+
+/** Footer legal links (Privacy Policy, Terms of Service). */
+export const legalRoutes = (): RouteMeta[] =>
+  staticRoutes.filter(route => Boolean(route.legalLabel))
 
 /** Turns a root-relative path into an absolute URL on the canonical origin. */
 export const absoluteUrl = (path: string): string => {
