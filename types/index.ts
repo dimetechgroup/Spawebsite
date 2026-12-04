@@ -11,6 +11,24 @@ export interface CmsImage {
   alt: string
 }
 
+/**
+ * A headline in two parts: plain text, then a phrase the component styles
+ * (the gradient in Hero.tsx). Editors type plain words; the styling stays in code.
+ */
+export interface Headline {
+  text: string
+  highlight: string
+}
+
+/**
+ * A photo with a two-line badge on top of it: CTASection.tsx ("250+ Spa
+ * Owners") and ContactPage.tsx ("Response Time"). The badge icons stay hardcoded.
+ */
+export interface BadgedImage extends CmsImage {
+  badgeTitle: string
+  badgeText: string
+}
+
 /** The AboutSection.tsx photo, plus the badge that sits on top of it. */
 export interface ModulesImage extends CmsImage {
   /** Short label in the green pill. Its icon stays hardcoded. */

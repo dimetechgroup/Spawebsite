@@ -13,6 +13,7 @@ import {
 import { motion, useMotionValue, useSpring, useTransform, AnimatePresence } from 'framer-motion'
 import { Link } from 'react-router-dom'
 import { useSiteSettings } from '@/cms/hooks'
+import { HOME_HERO_HEADING_DEFAULT } from '@/cms/content'
 import DemoVideoEmbed from './DemoVideoEmbed'
 
 const MotionLink = motion.create(Link)
@@ -23,6 +24,7 @@ const MotionLink = motion.create(Link)
 const Hero: React.FC = () => {
   const settings = useSiteSettings().data
   const homeHeroImage = settings?.homeHeroImage
+  const heading = settings?.homeHeroHeading ?? HOME_HERO_HEADING_DEFAULT
   const [showVideo, setShowVideo] = useState(false)
   const cardRef = useRef<HTMLDivElement>(null)
   const mouseX = useMotionValue(0)
@@ -82,7 +84,7 @@ const Hero: React.FC = () => {
               style={{ fontFamily: '"Playfair Display", serif' }}
               className='text-[2.3rem] sm:text-[2.8rem] lg:text-[2.6rem] xl:text-[3.1rem] 2xl:text-[3.5rem] font-bold text-[#0d1f0d] leading-[1.1] tracking-[-0.02em] mb-6 text-balance'
             >
-              Spa Management Software Built for{' '}
+              {heading.text}{' '}
               <em
                 className='not-italic'
                 style={{
@@ -93,7 +95,7 @@ const Hero: React.FC = () => {
                   backgroundClip: 'text'
                 }}
               >
-                Kenyan Spas and Salons
+                {heading.highlight}
               </em>
             </h1>
 
