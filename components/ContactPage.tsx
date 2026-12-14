@@ -12,11 +12,14 @@ import {
 } from 'lucide-react'
 import { submitContact } from '../api'
 import { useSiteSettings } from '@/cms/hooks'
+import { CONTACT_IMAGE_DEFAULT } from '@/cms/content'
 import Seo from './Seo'
 import { graph, organizationSchema } from '@/seo/schema'
 
 const ContactPage: React.FC = () => {
-  const contactDetails = useSiteSettings().data?.contactDetails
+  const settings = useSiteSettings().data
+  const contactDetails = settings?.contactDetails
+  const image = settings?.contactImage ?? CONTACT_IMAGE_DEFAULT
   const navigate = useNavigate()
 
   const emptyForm = {
@@ -102,8 +105,8 @@ const ContactPage: React.FC = () => {
               <div className='absolute inset-0 rounded-[2.5rem] bg-gradient-to-br from-[#207D40]/10 to-[#F7A300]/10 blur-2xl scale-105 pointer-events-none' />
               <div className='relative rounded-[2.5rem] overflow-hidden border border-gray-100 shadow-2xl shadow-gray-200/60 aspect-[4/3]'>
                 <img
-                  src='/images/DSC06623.jpg'
-                  alt='MySpa Support Team'
+                  src={image.src}
+                  alt={image.alt}
                   loading='lazy'
                   decoding='async'
                   className='w-full h-full object-cover'
@@ -115,10 +118,10 @@ const ContactPage: React.FC = () => {
                   </div>
                   <div>
                     <p className='text-[11px] font-black text-[#111827] uppercase tracking-widest leading-none'>
-                      Response Time
+                      {image.badgeTitle}
                     </p>
                     <p className='text-xs text-gray-500 font-medium mt-0.5'>
-                      Under 2 hours
+                      {image.badgeText}
                     </p>
                   </div>
                 </div>

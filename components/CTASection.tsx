@@ -2,6 +2,8 @@ import React from 'react'
 import { ArrowRight, Play, Clock, TrendingUp, Zap } from 'lucide-react'
 import { motion } from 'framer-motion'
 import { Link } from 'react-router-dom'
+import { useSiteSettings } from '@/cms/hooks'
+import { CTA_IMAGE_DEFAULT } from '@/cms/content'
 
 const MotionLink = motion.create(Link)
 
@@ -12,6 +14,7 @@ const perks = [
 ]
 
 const CTASection: React.FC = () => {
+  const image = useSiteSettings().data?.ctaImage ?? CTA_IMAGE_DEFAULT
   return (
     <section className='py-24 bg-white relative overflow-hidden'>
       <div className='max-w-7xl mx-auto px-6 lg:px-10'>
@@ -164,8 +167,8 @@ const CTASection: React.FC = () => {
             >
               {/* Photo */}
               <img
-                src='/images/cta3.jpeg'
-                alt='MySpa Analytics Preview'
+                src={image.src}
+                alt={image.alt}
                 className='absolute inset-0 w-full h-full object-cover'
               />
 
@@ -201,7 +204,7 @@ const CTASection: React.FC = () => {
                     className='text-sm font-bold text-white leading-none'
                     style={{ fontFamily: '"DM Sans", sans-serif' }}
                   >
-                    250+ Spa Owners
+                    {image.badgeTitle}
                   </p>
                   <p
                     className='text-[11px] font-semibold mt-1'
@@ -210,7 +213,7 @@ const CTASection: React.FC = () => {
                       fontFamily: '"DM Sans", sans-serif'
                     }}
                   >
-                    already scaling with MySpa
+                    {image.badgeText}
                   </p>
                 </div>
               </motion.div>

@@ -4,12 +4,14 @@ import type {
   Article,
   ArticleCategoryColorMap,
   ArticleSection,
+  BadgedImage,
   BlogPost,
   CmsImage,
   ContactDetails,
   DemoVideo,
   FAQ,
   FAQCategoryColorMap,
+  Headline,
   ModulesImage,
   Plan,
   Testimonial
@@ -64,6 +66,17 @@ interface CockpitSettings {
   salesEmail?: string
   homeHeroImage?: CockpitAsset
   homeHeroAlt?: string
+  homeHeroHeading?: string
+  homeHeroHighlight?: string
+  /** Named for the CTA's "Transform Your Business Today." heading. */
+  ctaImageTransform?: CockpitAsset
+  ctaImageAlt?: string
+  ctaBadgeTitle?: string
+  ctaBadgeText?: string
+  contactImage?: CockpitAsset
+  contactImageAlt?: string
+  contactBadgeLabel?: string
+  contactBadgeText?: string
   featuresHeroImage?: CockpitAsset
   featuresHeroAlt?: string
   modulesImage?: CockpitAsset
@@ -79,6 +92,12 @@ interface CockpitSettings {
 export interface SiteSettings {
   contactDetails: ContactDetails
   homeHeroImage: CmsImage
+  /** The home page H1 (Hero.tsx). */
+  homeHeroHeading: Headline
+  /** The photo panel in the home page call to action (CTASection.tsx). */
+  ctaImage: BadgedImage
+  /** The photo beside the /contact heading (ContactPage.tsx). */
+  contactImage: BadgedImage
   featuresHeroImage: CmsImage
   modulesImage: ModulesImage
   demoVideo: DemoVideo
@@ -95,12 +114,59 @@ export interface SiteSettings {
  */
 const toE164 = (phone: string) => phone.replace(/[^\d+]/g, '')
 
+/**
+ * What these sections show until Cockpit answers, and for any field an editor
+ * leaves empty, so the H1 and badges can never render blank. Each field falls
+ * back on its own. Keep them in step with the Cockpit values.
+ */
+export const HOME_HERO_HEADING_DEFAULT: Headline = {
+  text: 'Spa Management Software Built for',
+  highlight: 'Kenyan Spas and Salons'
+}
+export const CTA_IMAGE_DEFAULT: BadgedImage = {
+  src: '/images/cta3.jpeg',
+  alt: 'MySpa Analytics Preview',
+  badgeTitle: '250+ Spa Owners',
+  badgeText: 'already scaling with MySpa'
+}
+export const CONTACT_IMAGE_DEFAULT: BadgedImage = {
+  src: '/images/DSC06623.jpg',
+  alt: 'MySpa Support Team',
+  badgeTitle: 'Response Time',
+  badgeText: 'Under 2 hours'
+}
+
+const badgedImage = (
+  fallback: BadgedImage,
+  image: CockpitAsset | undefined,
+  alt: unknown,
+  badgeTitle: unknown,
+  badgeText: unknown
+): BadgedImage => ({
+  src: assetUrl(image) || fallback.src,
+  alt: str(alt) || fallback.alt,
+  badgeTitle: str(badgeTitle) || fallback.badgeTitle,
+  badgeText: str(badgeText) || fallback.badgeText
+})
+
 export const loadSiteSettings = loader('sitesettings', () => cmsSingleton<CockpitSettings>('sitesettings'), (s): SiteSettings => {
   const labels = (s.marqueeLabels ?? []).map(str).filter(Boolean)
   const phone = str(s.salesPhone)
   return {
     contactDetails: { salesPhone: phone, salesPhoneE164: toE164(phone), salesEmail: str(s.salesEmail) },
     homeHeroImage: { src: assetUrl(s.homeHeroImage), alt: str(s.homeHeroAlt) },
+    homeHeroHeading: {
+      text: str(s.homeHeroHeading) || HOME_HERO_HEADING_DEFAULT.text,
+      highlight: str(s.homeHeroHighlight) || HOME_HERO_HEADING_DEFAULT.highlight
+    },
+    ctaImage: badgedImage(CTA_IMAGE_DEFAULT, s.ctaImageTransform, s.ctaImageAlt, s.ctaBadgeTitle, s.ctaBadgeText),
+    contactImage: badgedImage(
+      CONTACT_IMAGE_DEFAULT,
+      s.contactImage,
+      s.contactImageAlt,
+      s.contactBadgeLabel,
+      s.contactBadgeText
+    ),
     featuresHeroImage: { src: assetUrl(s.featuresHeroImage), alt: str(s.featuresHeroAlt) },
     modulesImage: { src: assetUrl(s.modulesImage), alt: str(s.modulesImageAlt), badge: str(s.modulesBadge) },
     demoVideo: {
