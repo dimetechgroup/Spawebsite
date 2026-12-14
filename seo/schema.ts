@@ -1,5 +1,6 @@
 import type { Article, ContactDetails, FAQ, Plan } from '@/types'
 import { SITE_NAME, SITE_URL, absoluteUrl } from './routes'
+import { splitLinks } from '@/cms/inlineLinks'
 
 const ORG_ID = `${SITE_URL}/#organization`
 const SITE_ID = `${SITE_URL}/#website`
@@ -135,7 +136,10 @@ export const faqPageSchema = (faqs: FAQ[]) => ({
     name: faq.question,
     acceptedAnswer: {
       '@type': 'Answer',
-      text: faq.answer
+      // Google allows <a> in an FAQ answer, so links keep working in results.
+      text: splitLinks(faq.answer)
+        .map(p => (typeof p === 'string' ? p : `<a href="${absoluteUrl(p.href)}">${p.text}</a>`))
+        .join('')
     }
   }))
 })

@@ -1,5 +1,6 @@
 'use client'
 
+import { DEMO_CONTACT_PATH } from '@/data/contact'
 import React, { useEffect, useRef, useState } from 'react'
 import {
   Play,
@@ -118,7 +119,7 @@ const Hero: React.FC = () => {
 
             <div className='flex flex-col sm:flex-row items-stretch sm:items-start gap-3 mb-10 w-full sm:w-auto'>
               <MotionLink
-                to='/contact'
+                to={DEMO_CONTACT_PATH}
                 whileHover={{ scale: 1.04, y: -2 }}
                 whileTap={{ scale: 0.97 }}
                 transition={{ type: 'spring', stiffness: 300, damping: 15 }}

@@ -1,3 +1,4 @@
+import { DEMO_CONTACT_PATH } from '@/data/contact'
 import React from 'react'
 import { ArrowRight, Play, Clock, TrendingUp, Zap } from 'lucide-react'
 import { motion } from 'framer-motion'
@@ -135,12 +136,13 @@ const CTASection: React.FC = () => {
 
               <div className='flex flex-col sm:flex-row items-stretch sm:items-center gap-4 w-full sm:w-auto'>
                 <MotionLink
-                  to='/contact'
+                  to={DEMO_CONTACT_PATH}
                   whileHover={{ scale: 1.03 }}
                   className='flex items-center justify-center w-full sm:w-auto text-base sm:text-sm gap-2 px-7 py-4 sm:py-3.5 rounded-xl font-semibold'
                   style={{
                     background: '#F7A300',
-                    color: '#207D40',
+                    // Dark on orange is 8.45:1; the old green was 2.51:1, under WCAG AA's 4.5:1.
+                    color: '#1A1A1A',
                     fontWeight: 700,
                     boxShadow: '0 10px 30px rgba(247,163,0,0.4)',
                     fontFamily: '"DM Sans", sans-serif'
@@ -149,11 +151,11 @@ const CTASection: React.FC = () => {
                   <span
                     className='w-8 h-8 rounded-full flex items-center justify-center flex-shrink-0'
                     style={{
-                      background: 'rgba(255,255,255,0.12)',
-                      border: '1px solid rgba(255,255,255,0.2)'
+                      background: 'rgba(26,26,26,0.1)',
+                      border: '1px solid rgba(26,26,26,0.2)'
                     }}
                   >
-                    <Play size={9} fill='white' color='white' />
+                    <Play size={9} fill='#1A1A1A' color='#1A1A1A' aria-hidden='true' />
                   </span>
                   Book a free demo
                 </MotionLink>

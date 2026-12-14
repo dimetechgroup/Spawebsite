@@ -43,6 +43,8 @@ export async function submitContact (data: {
   name: string
   email: string
   phone: string
+  /** One of CONTACT_CATEGORIES in data/contact.ts. */
+  category: string
   subject: string
   message: string
   /** Honeypot: hidden from people, so anything in it marks a bot. */

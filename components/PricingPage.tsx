@@ -1,3 +1,4 @@
+import { DEMO_CONTACT_PATH } from '@/data/contact'
 import React, { useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { Check, ArrowRight, Clock } from 'lucide-react'
@@ -27,9 +28,13 @@ const PricingPage = () => {
   )
   const navigate = useNavigate()
 
-  const handlePlanClick = (planId: string) => {
-    window.open(`https://app.myspa.co.ke/register`, '_blank')
-  }
+  /**
+   * Sign-up link for a plan, carrying the plan's CMS key (basic, ...) and the
+   * billing period shown, e.g. /register?plan=basic&billing=yearly. It opens in
+   * the same tab so Back returns here. The register page reads both values.
+   */
+  const registerUrl = (planId: string) =>
+    `https://app.myspa.co.ke/register?${new URLSearchParams({ plan: planId, billing: billingCycle })}`
 
   const getPrice = (monthlyPrice: number) => {
     if (billingCycle === 'yearly') {
@@ -559,17 +564,18 @@ const PricingPage = () => {
                     </li>
                   ))}
                 </ul>
-                {/* ── Plan button navigates to register page with plan pre-selected ── */}
-                <button
+                {/* ── Plan link goes to sign-up with this plan and billing period selected ── */}
+                <a
                   className='plan-btn'
+                  href={registerUrl(plan.id)}
                   style={{
                     background: isDark ? AM : isGreen ? G : '#111827',
-                    color: isDark ? '#111827' : '#fff'
+                    color: isDark ? '#111827' : '#fff',
+                    textDecoration: 'none'
                   }}
-                  onClick={() => handlePlanClick(plan.id)}
                 >
                   {plan.buttonText} <ArrowRight size={13} />
-                </button>
+                </a>
               </div>
             )
           })}
@@ -675,9 +681,9 @@ const PricingPage = () => {
           <button
             className='cta-primary'
             style={{ padding: '18px 48px', fontSize: '13px' }}
-            onClick={() => navigate('/contact')}
+            onClick={() => navigate(DEMO_CONTACT_PATH)}
           >
-            Book a Strategy Session <ArrowRight size={15} />
+            Book a free demo <ArrowRight size={15} />
           </button>
         </div>
       </section>

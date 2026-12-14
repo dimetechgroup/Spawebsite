@@ -1,3 +1,4 @@
+import { DEMO_CONTACT_PATH } from '@/data/contact'
 import React, { useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import Seo from './Seo'
@@ -108,10 +109,10 @@ const FeaturesPage: React.FC = () => {
 
                 <div className='absolute -bottom-5 left-4 sm:-bottom-4 sm:-left-6 z-20'>
                   <button
-                    onClick={() => navigate('/contact')}
+                    onClick={() => navigate(DEMO_CONTACT_PATH)}
                     className='bg-[#207D40] text-white px-8 py-4 rounded-xl font-black text-base hover:bg-[#1a6333] transition-all flex items-center gap-2 group shadow-xl active:scale-95 border-2 border-white whitespace-nowrap'
                   >
-                    Request a Demo
+                    Book a free demo
                     <ArrowUpRight
                       size={18}
                       className='group-hover:rotate-45 transition-transform'
@@ -814,7 +815,7 @@ const FeaturesPage: React.FC = () => {
             {playing && (
               <div className='flex justify-center mt-8'>
                 <button
-                  onClick={() => navigate('/contact')}
+                  onClick={() => navigate(DEMO_CONTACT_PATH)}
                   className='flex items-center gap-2.5 bg-[#207D40] hover:bg-[#1a6333] text-white text-sm font-bold px-8 py-4 rounded-xl transition-all duration-300 hover:scale-105 hover:-translate-y-1 shadow-lg'
                   style={{ fontFamily: '"DM Sans", sans-serif' }}
                 >

@@ -1,7 +1,9 @@
+import { DEMO_CONTACT_PATH } from '@/data/contact'
 import React, { useState } from 'react'
-import { useNavigate } from 'react-router-dom'
+import { Link, useNavigate } from 'react-router-dom'
 import { ChevronDown, ArrowRight, MessageCircle } from 'lucide-react'
 import { useFaqs, useSiteSettings } from '@/cms/hooks'
+import { splitLinks } from '@/cms/inlineLinks'
 import Seo from './Seo'
 import { faqPageSchema, graph, organizationSchema } from '@/seo/schema'
 
@@ -10,6 +12,9 @@ import { faqPageSchema, graph, organizationSchema } from '@/seo/schema'
  * fetch already refuses to publish. Kept so a hand-edited generated file
  * degrades to a neutral pill rather than crashing on undefined.
  */
+/** Both chat buttons open a WhatsApp chat with the MySpa team on +254 708 178500. */
+const WHATSAPP_URL = 'https://wa.me/254708178500'
+
 const FALLBACK_TAG = { bg: '#f1f5f9', color: '#475569', border: '#e2e8f0' }
 
 const FAQPage = () => {
@@ -49,6 +54,8 @@ const FAQPage = () => {
         }
         .answer-grid.open { grid-template-rows: 1fr; }
         .answer-inner { overflow: hidden; }
+        .faq-link { color: #207D40; font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+        .faq-link:hover { color: #1a6333; }
 
         .chevron-icon {
           transition: transform 0.32s cubic-bezier(0.4,0,0.2,1);
@@ -362,16 +369,19 @@ const FAQPage = () => {
               <button
                 className='cta-btn'
                 style={{ width: '100%', justifyContent: 'center' }}
-                onClick={() => navigate('/contact')}
+                onClick={() => navigate(DEMO_CONTACT_PATH)}
               >
                 Request a Demo <ArrowRight size={13} />
               </button>
-              <button
+              <a
                 className='outline-btn'
-                style={{ width: '100%', justifyContent: 'center' }}
+                href={WHATSAPP_URL}
+                target='_blank'
+                rel='noopener noreferrer'
+                style={{ width: '100%', justifyContent: 'center', textDecoration: 'none' }}
               >
                 <MessageCircle size={13} /> Chat with Us
-              </button>
+              </a>
             </div>
           </div>
 
@@ -499,7 +509,31 @@ const FAQPage = () => {
                               fontWeight: 400
                             }}
                           >
-                            {faq.answer}
+                            {splitLinks(faq.answer).map((part, i) =>
+                              typeof part === 'string' ? (
+                                part
+                              ) : part.href.startsWith('/') ? (
+                                <Link
+                                  key={i}
+                                  to={part.href}
+                                  className='faq-link'
+                                  onClick={e => e.stopPropagation()}
+                                >
+                                  {part.text}
+                                </Link>
+                              ) : (
+                                <a
+                                  key={i}
+                                  href={part.href}
+                                  target='_blank'
+                                  rel='noopener noreferrer'
+                                  className='faq-link'
+                                  onClick={e => e.stopPropagation()}
+                                >
+                                  {part.text}
+                                </a>
+                              )
+                            )}
                           </p>
                           {faq.youtubeUrl && (
                             <button
@@ -618,9 +652,15 @@ const FAQPage = () => {
                   Our support team is online and ready to help.
                 </p>
               </div>
-              <button className='cta-btn'>
+              <a
+                className='cta-btn'
+                href={WHATSAPP_URL}
+                target='_blank'
+                rel='noopener noreferrer'
+                style={{ textDecoration: 'none' }}
+              >
                 <MessageCircle size={14} /> Chat with an Expert
-              </button>
+              </a>
             </div>
           </div>
         </main>
