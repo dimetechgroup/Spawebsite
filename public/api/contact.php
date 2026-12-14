@@ -51,6 +51,10 @@ const WINDOW_SECONDS = 3600;
 const HONEYPOT_FIELDS = ['website', 'url', 'homepage'];
 
 const MAX_FIELD_LENGTH = 255;
+
+// The contact form's category dropdown. Keep in step with CONTACT_CATEGORIES in
+// data/contact.ts: a value not listed here is refused.
+const CATEGORIES = ['Book a demo', 'Pricing inquiry', 'Technical support', 'Partnership', 'Other'];
 const MAX_MESSAGE_LENGTH = 5000;
 const MAX_BODY_BYTES = 65536;
 
@@ -376,6 +380,7 @@ foreach (HONEYPOT_FIELDS as $trap) {
 $name = $field('name');
 $email = $field('email');
 $phone = $field('phone');
+$category = $field('category');
 $subject = $field('subject');
 $message = $field('message');
 
@@ -394,6 +399,11 @@ if ($phone === '') {
     $errors['phone'] = 'Phone number is required.';
 } elseif (preg_match('/^\+?[0-9 ()-]{7,30}$/', $phone) !== 1) {
     $errors['phone'] = 'A valid phone number is required.';
+}
+if ($category === '') {
+    $errors['category'] = 'Please choose what we can help with.';
+} elseif (!in_array($category, CATEGORIES, true)) {
+    $errors['category'] = 'Please choose one of the listed categories.';
 }
 if ($subject === '') {
     $errors['subject'] = 'Subject is required.';
@@ -419,10 +429,11 @@ $body = implode("\r\n", [
     'New message from the contact form on myspa.co.ke.',
     'Reply to this email to answer ' . headerSafe($name) . ' directly.',
     '',
-    'Name:    ' . headerSafe($name),
-    'Email:   ' . $email,
-    'Phone:   ' . $phone,
-    'Subject: ' . headerSafe($subject),
+    'Name:     ' . headerSafe($name),
+    'Email:    ' . $email,
+    'Phone:    ' . $phone,
+    'Category: ' . $category,
+    'Subject:  ' . headerSafe($subject),
     '',
     'Message:',
     '',
@@ -432,7 +443,7 @@ $body = implode("\r\n", [
     'Sent ' . $sentAt . ' EAT from IP ' . $ip,
 ]);
 
-$sent = sendMail(RECIPIENT, encodeHeader('Website enquiry from ' . $name . ': ' . $subject), $body, SENDER_NAME, [
+$sent = sendMail(RECIPIENT, encodeHeader('[' . $category . '] Website enquiry from ' . $name . ': ' . $subject), $body, SENDER_NAME, [
     'Reply-To' => mailbox($name, $email),
 ]);
 

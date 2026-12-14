@@ -1,3 +1,4 @@
+import { DEMO_CONTACT_PATH } from '@/data/contact'
 import React, { useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import {
@@ -295,7 +296,7 @@ const InsightsPage: React.FC = () => {
               <div className='flex justify-center '>
                 <button
                   className='text-[13px] sm:text-[11px] font-black uppercase tracking-[0.2em] text-white/50 hover:text-[#207D40] transition-colors border-b border-white/10 py-2 sm:pt-0 sm:pb-1'
-                  onClick={() => navigate('/contact')}
+                  onClick={() => navigate(DEMO_CONTACT_PATH)}
                 >
                   Book a Demo
                 </button>

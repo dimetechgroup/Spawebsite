@@ -67,11 +67,25 @@ const Footer: React.FC = () => {
             <ul className='space-y-4 text-gray-400 text-xs font-bold'>
               <li className='flex gap-3 items-center'>
                 <Phone size={14} className='text-[#207D40]' />
-                <span>{contactDetails?.salesPhone}</span>
+                {contactDetails?.salesPhone && (
+                  <a
+                    href={`tel:${contactDetails.salesPhoneE164}`}
+                    className='hover:text-white transition-colors'
+                  >
+                    {contactDetails.salesPhone}
+                  </a>
+                )}
               </li>
               <li className='flex gap-3 items-center'>
                 <Mail size={14} className='text-[#207D40]' />
-                <span>{contactDetails?.salesEmail}</span>
+                {contactDetails?.salesEmail && (
+                  <a
+                    href={`mailto:${contactDetails.salesEmail}`}
+                    className='hover:text-white transition-colors'
+                  >
+                    {contactDetails.salesEmail}
+                  </a>
+                )}
               </li>
             </ul>
           </div>

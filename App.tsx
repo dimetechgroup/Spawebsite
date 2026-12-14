@@ -1,3 +1,4 @@
+import { DEMO_CONTACT_PATH } from '@/data/contact'
 import React, { useState, lazy, Suspense, useEffect } from 'react'
 import { Routes, Route, Link, Navigate, useLocation, useParams } from 'react-router-dom'
 import Navbar from './components/Navbar'
@@ -138,7 +139,7 @@ const InnovationSection: React.FC = () => {
 
             <div className='flex flex-col sm:flex-row items-stretch sm:items-start gap-4 mb-14'>
               <Link
-                to='/contact'
+                to={DEMO_CONTACT_PATH}
                 className='flex items-center justify-center w-full sm:w-auto text-base sm:text-sm gap-2 font-semibold px-7 py-4 sm:py-3.5 rounded-xl text-white transition-all duration-300 hover:scale-105 hover:-translate-y-1'
                 style={{
                   background: `linear-gradient(135deg, ${BRAND.green}, #1e6325)`,

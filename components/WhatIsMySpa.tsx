@@ -1,3 +1,4 @@
+import { DEMO_CONTACT_PATH } from '@/data/contact'
 import React from 'react'
 import { ArrowRight } from 'lucide-react'
 import { motion } from 'framer-motion'
@@ -126,7 +127,7 @@ const WhatIsMySpa: React.FC = () => (
         className='lg:col-start-1 lg:row-start-2 lg:self-end flex flex-col sm:flex-row items-stretch sm:items-center gap-4 sm:gap-8'
       >
         <Link
-          to='/contact'
+          to={DEMO_CONTACT_PATH}
           className='flex items-center justify-center gap-2 text-white text-base sm:text-sm font-semibold px-8 py-4 sm:py-3.5 rounded-xl transition-transform duration-300 hover:-translate-y-0.5'
           style={{
             background: 'linear-gradient(135deg, #207D40 0%, #165c2e 100%)',

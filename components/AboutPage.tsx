@@ -1,3 +1,4 @@
+import { DEMO_CONTACT_PATH } from '@/data/contact'
 import React from 'react'
 import { useNavigate } from 'react-router-dom'
 import { values } from '@/data'
@@ -61,10 +62,10 @@ const AboutPage: React.FC = () => {
 
               <div className='flex flex-col sm:flex-row items-center gap-4'>
                 <button
-                  onClick={() => navigate('/contact')}
+                  onClick={() => navigate(DEMO_CONTACT_PATH)}
                   className='w-full sm:w-auto bg-[#F7A300] text-white px-8 py-4 sm:py-3.5 rounded-xl font-bold text-base sm:text-sm hover:bg-orange-600 transition-all active:scale-95 shadow-lg shadow-[#F7A300]/10'
                 >
-                  Let’s Grow Together
+                  Book a free demo
                 </button>
               </div>
             </div>
@@ -259,10 +260,10 @@ const AboutPage: React.FC = () => {
           </p>
           <div className='flex flex-col sm:flex-row items-center justify-center gap-4'>
             <button
-              onClick={() => navigate('/contact')}
+              onClick={() => navigate(DEMO_CONTACT_PATH)}
               className='w-full sm:w-auto bg-[#F7A300] text-white px-8 py-3.5 rounded-xl font-black text-base hover:bg-orange-600 transition-all flex items-center justify-center gap-2 group'
             >
-              Let's Grow Together
+              Book a free demo
               <ArrowRight
                 size={18}
                 className='group-hover:translate-x-1 transition-transform'

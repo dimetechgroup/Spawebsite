@@ -1,5 +1,5 @@
-import React, { useState } from 'react'
-import { Link, useNavigate } from 'react-router-dom'
+import React, { useEffect, useRef, useState } from 'react'
+import { Link, useNavigate, useSearchParams } from 'react-router-dom'
 import {
   Mail,
   Phone,
@@ -11,18 +11,23 @@ import {
   AlertCircle
 } from 'lucide-react'
 import { submitContact } from '../api'
+import { CONTACT_CATEGORIES, CONTACT_TOPICS } from '@/data/contact'
 import { useSiteSettings } from '@/cms/hooks'
 import Seo from './Seo'
+import SelectMenu from './SelectMenu'
 import { graph, organizationSchema } from '@/seo/schema'
 
 const ContactPage: React.FC = () => {
   const contactDetails = useSiteSettings().data?.contactDetails
   const navigate = useNavigate()
+  const [searchParams] = useSearchParams()
+  const topic = searchParams.get('topic') ?? ''
 
   const emptyForm = {
     name: '',
     email: '',
     phone: '',
+    category: '',
     subject: '',
     message: '',
     // Honeypot, rendered off-screen: people leave it empty, form-filling bots do not.
@@ -32,6 +37,18 @@ const ContactPage: React.FC = () => {
   const [loading, setLoading] = useState(false)
   const [success, setSuccess] = useState(false)
   const [error, setError] = useState<string | null>(null)
+  // The category menu is a custom control, so the browser's own "required"
+  // check can't cover it; handleSubmit does.
+  const [categoryError, setCategoryError] = useState<string | null>(null)
+  const categoryRef = useRef<HTMLButtonElement>(null)
+
+  // A demo CTA links here with ?topic=demo, so the form opens with "Book a demo"
+  // chosen. Set after mount, not in the initial state, so the first render
+  // matches the prerendered HTML, which has no query string.
+  useEffect(() => {
+    const preset = CONTACT_TOPICS[topic]
+    if (preset) setForm(prev => (prev.category ? prev : { ...prev, category: preset }))
+  }, [topic])
 
   const handleChange = (
     e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>
@@ -53,6 +70,11 @@ const ContactPage: React.FC = () => {
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault()
+    if (!form.category) {
+      setCategoryError('Please choose what we can help with.')
+      categoryRef.current?.focus()
+      return
+    }
     setLoading(true)
     setError(null)
     try {
@@ -143,7 +165,14 @@ const ContactPage: React.FC = () => {
                     Call Sales
                   </h4>
                   <p className='text-sm font-black text-[#111827]'>
-                    {contactDetails?.salesPhone}
+                    {contactDetails?.salesPhone && (
+                      <a
+                        href={`tel:${contactDetails.salesPhoneE164}`}
+                        className='hover:text-[#207D40] transition-colors'
+                      >
+                        {contactDetails.salesPhone}
+                      </a>
+                    )}
                   </p>
                 </div>
                 <div className='p-8 rounded-[2rem] bg-[#F8FAFC] border border-gray-100 group hover:border-[#F7A300]/20 transition-all'>
@@ -154,7 +183,14 @@ const ContactPage: React.FC = () => {
                     Email Us
                   </h4>
                   <p className='text-sm font-black text-[#111827] leading-none'>
-                    {contactDetails?.salesEmail}
+                    {contactDetails?.salesEmail && (
+                      <a
+                        href={`mailto:${contactDetails.salesEmail}`}
+                        className='hover:text-[#F7A300] transition-colors break-all'
+                      >
+                        {contactDetails.salesEmail}
+                      </a>
+                    )}
                   </p>
                 </div>
               </div>
@@ -319,6 +355,18 @@ const ContactPage: React.FC = () => {
                       placeholder='0712 345 678'
                     />
                   </div>
+                  <SelectMenu
+                    ref={categoryRef}
+                    label='What can we help with?'
+                    placeholder='Choose a category'
+                    options={CONTACT_CATEGORIES}
+                    value={form.category}
+                    onChange={category => {
+                      setForm(prev => ({ ...prev, category }))
+                      setCategoryError(null)
+                    }}
+                    error={categoryError}
+                  />
                   <div className='space-y-2'>
                     <label className='text-[11px] font-black text-gray-400 uppercase tracking-widest ml-1'>
                       Subject
@@ -330,7 +378,7 @@ const ContactPage: React.FC = () => {
                       onChange={handleChange}
                       required
                       className='w-full bg-[#F8FAFC] border border-gray-100 rounded-xl px-5 py-3.5 sm:py-3 focus:outline-none focus:border-[#207D40] transition-colors text-base sm:text-sm font-medium'
-                      placeholder='e.g. Pricing inquiry, Demo request...'
+                      placeholder='e.g. Demo for our two branches'
                     />
                   </div>
                   <div className='space-y-2 flex-1 flex flex-col'>

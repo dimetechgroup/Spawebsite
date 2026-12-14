@@ -1,3 +1,4 @@
+import { DEMO_CONTACT_PATH } from '@/data/contact'
 import React from 'react'
 import { useParams, Link } from 'react-router-dom'
 import { ArrowLeft, Clock, Calendar, ArrowRight } from 'lucide-react'
@@ -236,7 +237,7 @@ const ArticlePage: React.FC = () => {
               your business.
             </p>
             <Link
-              to='/contact'
+              to={DEMO_CONTACT_PATH}
               className='inline-flex items-center gap-2 bg-[#F7A300] hover:bg-orange-600 text-white px-8 py-3.5 rounded-xl font-black text-sm transition-all active:scale-95'
             >
               Book a Demo <ArrowRight size={15} />
